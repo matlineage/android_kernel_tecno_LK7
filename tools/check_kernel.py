@@ -11,9 +11,11 @@ import sys
 
 STOCK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "stock")
 
-# Settings that may differ: ours, and ones that describe the build computer.
+# Settings that may differ without affecting the drivers: ours (MODULE_SCMVERSION goes
+# with LOCALVERSION_AUTO), and ones that depend on the build computer.
 ALLOWED = re.compile(r"CONFIG_(LOCALVERSION|LOCALVERSION_AUTO|MODULE_SIG_PROTECT|"
-                     r"UNUSED_KSYMS_WHITELIST|CC_VERSION_TEXT|PAHOLE_\w+)$")
+                     r"MODULE_SCMVERSION|UNUSED_KSYMS_WHITELIST|CC_VERSION_TEXT|"
+                     r"CC_CAN_LINK|CC_CAN_LINK_STATIC|UAPI_HEADER_TEST|PAHOLE_\w+)$")
 
 
 def config(path):

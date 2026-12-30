@@ -68,6 +68,11 @@ export PATH=$CC_DIR/bin:$PATH
 export KCFLAGS=-D__ANDROID_COMMON_KERNEL__
 # LOCALVERSION= stops the build from adding a "+" to the version
 MAKE=(make -j"$JOBS" O="$OBJ" ARCH=arm64 LLVM=1 LLVM_IAS=1 LOCALVERSION=)
+# For helper programs that run on the build computer, not for the kernel:
+# glibc 2.43 and newer cause a const warning in libbpf, which stops at warnings.
+# OpenSSL 4 has no engines. They are only for keys on smart cards, and these are
+# the two switches that sign-file and extract-cert have to leave them out.
+MAKE+=(HOSTCFLAGS="-g -O2 -Wno-incompatible-pointer-types-discards-qualifiers -DOPENSSL_NO_ENGINE -DOPENSSL_IS_BORINGSSL")
 mkdir -p "$OBJ"
 "${MAKE[@]}" gki_defconfig
 

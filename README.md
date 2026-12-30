@@ -2,7 +2,7 @@
 
 Google's kernel for this phone, built by ourselves, with the stock drivers.
 
-**Status: phase 0. Never built, never booted.**
+**Status: phase 0 done, it builds and passes the check. Never booted.**
 
 The stock kernel is Google's own build `6.1.157-android14-11-ga8b0b542991e-ab15601211`,
 unmodified. `build.sh` uses the same source commit and the same compiler. The drivers
@@ -33,8 +33,8 @@ of every phase.
 
 ### Phase 0: build, no phone
 
-- [ ] `build.sh` finishes and the check says `PASS`
-- [ ] "settings that differ from stock" is 0, or every line has a known reason
+- [x] `build.sh` finishes and the check says `PASS`
+- [x] "settings that differ from stock" is 0, or every line has a known reason
 
 ### Phase 1: boot our build of the same kernel
 
